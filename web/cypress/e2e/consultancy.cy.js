@@ -1,0 +1,58 @@
+describe('Formulario de consultoria', () => {
+
+    it('Deve solicitar consultoria individual', () => {
+
+        cy.comecar()
+        cy.submeterlogin('papito@webdojo.com', 'katana123')
+
+        /** cy.contains('h4', 'Formulários')
+         .parent()
+         .parent()
+         .parent()
+         .should('be.visible')   */
+
+        // cy.goTo('Formulários', 'Consultoria')
+        cy.goTo('Formulários', 'Consultoria')
+
+        // cy.get('#name').type('Fernando Papito')
+
+        cy.get('input[placeholder="Digite seu nome completo"]').type('Fernando Papito')
+
+        // cy.get('#email').type('papito@teste.com.br')
+
+        cy.get('input[placeholder="Digite seu email"]').type('papito@teste.com.br')
+
+        cy.get('input[placeholder="(00) 00000-0000"]')
+            .type('(11) 99999-1000')
+            .should('have.value', '(11) 99999-1000')
+
+        //cy.get('#consultancyType').select('inCompany')
+        cy.contains('label', 'Tipo de Consultoria')
+            .parent()
+            .find('select')
+            .select('Individual')
+
+        cy.contains('span', 'Pessoa Jurídica')
+            .parent()
+            .find('input')
+            .check();
+
+        // Agora você valida que o Pessoa Física mudou de estado
+        cy.contains('span', 'Pessoa Física')
+            .parent()
+            .find('input')
+            .should('not.be.checked');
+
+
+
+        //cy.get('input[placeholder="00.000.000/0000-00"]')
+         //   .type('12.345.678/0001-90') - pode ser feito assim, mas vamos fazer de outra forma para treinar o uso do contains
+
+         cy.contains('label', 'CNPJ') // mais uma vez, vamos usar o contains para localizar o label e depois navegar para o input
+            .parent()
+            .find('input[placeholder="00.000.000/0000-00"]')
+            .type('12.345.678/0001-90')
+            .should('have.value', '12.345.678/0001-90') // mais certo do que validar o valor do input, é validar o valor do input com o placeholder correto, assim se o placeholder mudar, o teste vai falhar e você vai saber que precisa atualizar o teste
+
+    })
+})
